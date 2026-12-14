@@ -1,3 +1,8 @@
+@font-face{font-family:RecapText;src:url(Alegreya-recap.woff) format("woff");font-weight:400 900;font-display:swap}
+@font-face{font-family:RecapTitle;src:url(Cormorant-recap.woff) format("woff");font-weight:400 700;font-display:swap}
+:root{--paper:#f3e8d0 url(img/paper-light.webp)}
+body,#recap .sections-toggle,#recap small,dialog small{font-family:RecapText,Georgia,serif}
+#scene h1,#menu .dbar,#items .entry,dialog h2,dialog h3{font-family:RecapTitle,Georgia,serif}
 body{background:#101820}
 dialog{color:var(--ink)}
 #recap{color:#faebd1;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;align-items:center;background:radial-gradient(ellipse at 50% 35%,#3b3028,transparent 65%),#101820}
@@ -34,7 +39,7 @@ dialog{color:var(--ink)}
 #progress button:is([aria-current],:hover):after{background:#ecbe78;box-shadow:0 0 0 3px #15181b,0 0 0 4px #d6a960}
 #items{padding:10px 5%}
 #items button{width:100%;text-align:left}
-#menu .dbar{font:700 29px C}
+#menu .dbar{font:700 29px RecapTitle}
 #menu .dbar button{width:44px}
 @media(min-width:761px) and (max-height:790px){.set{height:43dvh}#scene{padding:12px 0}#scene h1{margin:5px 0 10px}.controls{padding:10px 0}}
 @media(max-width:760px){
@@ -114,12 +119,18 @@ dialog{color:var(--ink)}
 .paper-set[data-light=night]{--amber:#81a6a7;--umber:#365161;--edge:#101e31}
 .sheet3d{will-change:transform;position:absolute;inset:0;transform-origin:50% 40%;pointer-events:none}
 .paper-cut{filter:drop-shadow(0 2px 2px #35130e78)}
-.paper-cut:before{content:'';position:absolute;inset:-50%;background:linear-gradient(165deg,var(--umber),var(--amber) 51%,var(--umber)),url(img/paper.jpg);background-blend-mode:multiply;mask:var(--cut) center/100% 100% no-repeat}
+.paper-cut:before{content:'';position:absolute;inset:-50%;background:linear-gradient(165deg,var(--umber),var(--amber) 51%,var(--umber)),url(img/paper-light.webp);background-blend-mode:multiply;mask:var(--cut) center/100% 100% no-repeat}
 .wood-cut{--cut:url(img/woodcut.svg)}
 .town-cut{--cut:url(img/towncut.svg)}
 .canopy{--cut:url(img/boughs.svg)}
-.canopy:before{background-image:linear-gradient(var(--edge),var(--umber) 57%,var(--edge)),url(img/paper.jpg)}
-.footlights:before{inset:0 0 -3%;mask:none;clip-path:polygon(0 72%,14% 82%,25% 86%,37% 88%,48% 86%,62% 89%,77% 85%,92% 79%,100% 74%,100% 100%,0 100%);background-image:linear-gradient(var(--amber) 76%,var(--umber) 93%,var(--edge)),url(img/paper.jpg)}
+.canopy:before{background-image:linear-gradient(var(--edge),var(--umber) 57%,var(--edge)),url(img/paper-light.webp)}
+.footlights:before{inset:0 0 -3%;mask:none;clip-path:polygon(0 72%,14% 82%,25% 86%,37% 88%,48% 86%,62% 89%,77% 85%,92% 79%,100% 74%,100% 100%,0 100%);background-image:linear-gradient(var(--amber) 76%,var(--umber) 93%,var(--edge)),url(img/paper-light.webp)}
 .gauze{inset:-50%;transform-origin:50% 45%;background:radial-gradient(ellipse at 50% 45%,#fff4c4 0%,#ffce87 57%,#d06b40);pointer-events:none}
 .paper-set[data-light=night] .gauze{inset:-50%;transform-origin:50% 45%;background:radial-gradient(ellipse at 50% 45%,#fce5b1,#78a6b0 60%,#43546c)}
 .gauze{will-change:transform,opacity}
+
+@media(max-width:760px),(max-height:520px) and (orientation:landscape){
+ .paper-cut{filter:drop-shadow(0 1px 0 #46221260)}
+ .sheet3d{will-change:auto}
+ .puppets,.gauze{will-change:transform}
+}

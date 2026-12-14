@@ -23,7 +23,7 @@ function layer(parent,cls){
 function loadSet(index){
  if(scenery.has(index))return scenery.get(index)
  const [,pic,title]=scenes[sceneIds[index]]
- const path='img/theatre/'+(stageWidth<=520?'mobile/':'')+pic.slice(6)
+ const path='img/theatre/'+(stageWidth<=640?'mobile/':'')+pic.slice(6)
  const set=document.createElement('div')
  set.className='paper-set'
  set.setAttribute('aria-hidden','true')
@@ -41,8 +41,9 @@ function loadSet(index){
   const image=new Image()
   image.alt=''
   image.draggable=false
+  image.decoding='async'
   image.fetchPriority=index===currentScene?'high':'low'
-  image.src=path+'-'+side+'.webp'
+  image.src=path+'-'+side+'.webp?v=6'
   parent.append(image)
   return image.decode()
  }

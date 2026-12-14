@@ -94,7 +94,7 @@ function sceneDetail(slug){
  const [id,pic,title,body,cast,start,end]=scenes[slug]
  const paragraphs=typeof start==='string'?[start]:book[id].slice(start,end+1)
  return subtitle(line(id)+' · '+locationOf(id))+heading(title)+
- '<img class="scene" src="img/'+pic+'.webp" alt="">'+
+ '<picture><source media="(max-width: 760px)" srcset="img/theatre/mobile/'+pic+'.webp"><img class="scene" src="img/'+pic+'.webp" alt=""></picture>'+
  (book[id]?subtitle('Из летописи Ансельма Вендта'):'')+
  '<div class="story">'+paragraphs.map(p=>'<p>'+p+'</p>').join('')+'</div>'+
  '<a class="btn red" href="#'+id+'">Глава целиком →</a>'+cast.split(' ').map(card).join('')
