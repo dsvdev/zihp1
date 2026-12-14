@@ -28,7 +28,7 @@ $('#later').onclick=()=>turn((currentScene+1)%sceneIds.length)
 $('#contents').onclick=()=>{
  $('#items').innerHTML=sceneIds.map((slug,i)=>{
   const [chapter,pic,title]=scenes[slug]
-  return '<button class="entry '+(currentScene===i?'active':'')+'"><img loading="lazy" src="img/'+pic+'.webp" alt=""><span>'+subtitle((i+1)+' · '+label(chapter))+title+'</span></button>'
+  return '<button class="entry '+(currentScene===i?'active':'')+'"><img loading="lazy" src="img/thumb/'+pic+'.webp" alt=""><span>'+subtitle((i+1)+' · '+label(chapter))+title+'</span></button>'
  }).join('')
  all('#items button').forEach((b,i)=>b.onclick=()=>{menu.close();turn(i)})
  menu.showModal()
