@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101920">
+<title>Рекап · Дорога в столицу</title>
+<link rel="icon" href="img/seal.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="curtain.css">
+<link rel="preload" href="img/curtain.svg" as="image">
+<script src="curtain.js"></script>
+<link rel="stylesheet" href="recap.css">
+</head>
+<body>
+<main id="recap">
+<header>
+<a href="index.html" id="home" aria-label="Главная">← <span>Главная</span></a>
+<nav aria-label="Разделы"><a href="path.html">Путь</a><a href="recap.html" aria-current="page">Рекап</a><a href="heroes.html">Герои</a><a href="met.html">Встречи</a><a href="threads.html">Обещания</a><a href="journal.html">Летопись</a></nav>
+<div class="options">
+<button id="contents" aria-label="Все сцены" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg><span>Все сцены</span></button>
+<button id="full" aria-label="Во весь экран" title="Во весь экран"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+</header>
+<div id="theatre">
+<div class="set"><div id="illustration"></div><div class="drape left"></div><div class="drape right"></div></div>
+</div>
+<div id="scene" aria-live="polite"></div>
+<div class="controls">
+<button id="earlier">← <span>Назад</span></button>
+<div id="progress"></div>
+<button id="later" class="btn red">Дальше →</button>
+</div>
+</main>
+<dialog id="reader" aria-labelledby="heading"><div class="dbar"><button id="back">←　Назад</button><button id="close" aria-label="Закрыть">×</button></div><article></article></dialog>
+<dialog id="menu" aria-label="Все сцены"><div class="dbar">Все сцены<button aria-label="Закрыть">×</button></div><div id="items"></div></dialog>
+<div class="wings" aria-hidden="true"><div class="west"></div><div class="east"></div><div class="stamp"></div></div>
+<script src="atlas.js"></script><script src="book.js"></script><script src="reader.js"></script><script src="recap.js"></script>
+</body></html>

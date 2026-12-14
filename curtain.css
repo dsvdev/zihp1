@@ -1,0 +1,50 @@
+.wings{position:fixed;inset:0;pointer-events:none;z-index:2000;overflow:hidden}
+.wings>div{position:absolute;top:0;left:0;width:1px;height:1px}
+.west{view-transition-name:west}
+.east{view-transition-name:east}
+.stamp{view-transition-name:stamp}
+@view-transition{navigation:auto}
+@keyframes oldPage{0%,44%{opacity:1}45%,100%{opacity:0}}
+@keyframes newPage{0%,44%{opacity:0}45%,100%{opacity:1}}
+@keyframes drawLeft{
+ 0%,100%{transform:translateX(-104%) skewX(3deg)}
+ 38%,54%{transform:translateX(0) skewX(0)}
+}
+@keyframes drawRight{
+ 0%,100%{transform:translateX(104%) scaleX(-1) skewX(3deg)}
+ 38%,54%{transform:translateX(0) scaleX(-1) skewX(0)}
+}
+@keyframes sealMark{
+ 0%,27%,70%,100%{opacity:0;transform:scale(.6) rotate(-17deg)}
+ 39%,56%{opacity:1;transform:scale(1) rotate(-5deg)}
+}
+:root{--cloth:url(img/curtain.svg) 0 0/100% 100% no-repeat;--seal:url(img/seal.webp) center/contain no-repeat;--beat:900ms;--swing:cubic-bezier(.63,.03,.24,1)}
+::view-transition-group(root){animation:none}
+::view-transition-old(root){animation:oldPage var(--beat) linear both;mix-blend-mode:normal}
+::view-transition-new(root){animation:newPage var(--beat) linear both;mix-blend-mode:normal}
+::view-transition-group(west),::view-transition-group(east){
+ width:calc(50% + 1px);height:100%;top:0;z-index:2;
+ background:var(--cloth);transform-origin:center;filter:drop-shadow(0 0 18px #15061199);
+ animation:drawLeft var(--beat) var(--swing) both
+}
+::view-transition-group(west){left:0}
+::view-transition-group(east){left:calc(50% - 1px);animation-name:drawRight}
+::view-transition-group(stamp){
+ z-index:3;top:calc(50% - 7vmin);left:calc(50% - 7vmin);width:14vmin;height:14vmin;
+ background:var(--seal);filter:drop-shadow(0 5px 5px #1f0516af);transform-origin:center;
+ animation:sealMark var(--beat) ease-out both
+}
+::view-transition-old(west),::view-transition-new(west),::view-transition-old(east),::view-transition-new(east),::view-transition-old(stamp),::view-transition-new(stamp){animation:none}
+:is(.closing,.opening) .wings :is(.west,.east){
+ width:calc(50% + 1px);height:100%;background:var(--cloth);
+ animation:drawLeft var(--beat) var(--swing) both
+}
+:is(.closing,.opening) .wings .east{left:calc(50% - 1px);animation-name:drawRight}
+:is(.closing,.opening) .wings .stamp{left:calc(50% - 7vmin);top:calc(50% - 7vmin);width:14vmin;height:14vmin;background:var(--seal);animation:sealMark var(--beat) ease-out both}
+.opening .wings>div{animation-delay:-430ms!important}
+.closing .wings{pointer-events:all}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important}
+ .wings{display:none}
+}

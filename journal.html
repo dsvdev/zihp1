@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Летопись — Законом и хартией</title>
+<link rel="icon" href="img/seal.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="folio.css">
+<link rel="stylesheet" href="curtain.css">
+<link rel="preload" href="img/curtain.svg" as="image">
+<script src="curtain.js"></script>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Законом и хартией — Анонс"><img src="img/seal.webp" alt="">Законом и хартией</a>
+<nav aria-label="Разделы"><a href="index.html">Главная</a><a href="path.html">Путь</a><a href="recap.html">Рекап</a><a href="heroes.html">Герои</a><a href="met.html">Встречи</a><a href="threads.html">Обещания</a><a href="journal.html" aria-current="page">Летопись</a></nav>
+<form id="quick" action="met.html"><i data-icon="search"></i><input name="q" aria-label="Быстрый поиск" type="search" placeholder="Поиск по имени" autocomplete="off"></form>
+</div></header>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<filter id="quiver"><feTurbulence type="fractalNoise" baseFrequency=".072" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".032" numOctaves="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="48"/></filter>
+</defs></svg>
+<main id="journal">
+<div class="desk">
+<div class="toolbar">
+<label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>
+<select id="chapters" aria-label="Оглавление"></select></label>
+<div class="turns"><button id="turnLeft" aria-label="Предыдущий разворот">←</button><button id="turnRight" aria-label="Следующий разворот">→</button></div><button id="script"></button>
+</div>
+<div class="binding"><div id="codex"></div><div class="silk"></div></div>
+<div class="folio-nav"><button id="earlier">← Назад</button><span id="folio-count" aria-live="polite"></span><button id="later">Дальше →</button></div>
+<a id="facts" href="#s1">События и участники главы ↗</a>
+</div></main>
+<dialog aria-labelledby="heading"><div class="dbar"><button id="back">←　Назад</button><button id="close" aria-label="Закрыть">×</button></div><article></article></dialog>
+<div class="wings" aria-hidden="true"><div class="west"></div><div class="east"></div><div class="stamp"></div></div>
+<script src="atlas.js"></script><script src="book.js"></script><script src="reader.js"></script><script src="app.js"></script>
+<script src="ink.js"></script><script src="folio.js"></script>
+</html>

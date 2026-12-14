@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" preserveAspectRatio="none">
+<defs>
+<linearGradient id="red">
+<stop stop-color="#310f1a"/><stop offset=".18" stop-color="#611723"/><stop offset=".54" stop-color="#a53332"/><stop offset=".67" stop-color="#ad4033"/><stop offset=".7" stop-color="#96262b"/><stop offset="1" stop-color="#42101f"/>
+</linearGradient>
+<linearGradient id="shadow" x2="0" y2="1">
+<stop stop-color="#200916" stop-opacity=".85"/><stop offset=".32" stop-color="#e98648" stop-opacity=".05"/><stop offset=".62" stop-color="#13091c" stop-opacity=".26"/><stop offset="1" stop-color="#0e091a" stop-opacity=".72"/>
+</linearGradient>
+<linearGradient id="braid" x2="0" y2="1"><stop stop-color="#754327"/><stop offset=".45" stop-color="#ffd389"/><stop offset="1" stop-color="#8f4e2f"/></linearGradient>
+<g id="fold"><path d="M0 -10H120Q85 460 124 910H-8Q38 460 0 -10" fill="url(#red)"/></g>
+<pattern id="trim" width="16" height="32" patternUnits="userSpaceOnUse"><path d="M8 1L15 16 8 31 1 16Z" stroke="#fbd084" fill="none" stroke-width="1.5"/><path d="M8 10l3 6-3 6-3-6Z" fill="#ecc47c"/></pattern>
+</defs>
+<rect width="640" height="900" fill="#300c17"/>
+<use href="#fold" x="-35"/><use href="#fold" x="55"/><use href="#fold" x="143"/><use href="#fold" x="232"/><use href="#fold" x="322"/><use href="#fold" x="416"/><use href="#fold" x="514"/>
+<path fill="url(#red)" d="M591 0H640V900H587Q600 410 591 0Z"/>
+<path stroke="url(#braid)" stroke-width="4" d="M601 0V900M627 0V900"/>
+<path fill="url(#trim)" d="M606 0H623V900H606Z"/>
+<path fill="url(#shadow)" d="M0 0H640V900H0Z"/>
+<path stroke="url(#braid)" stroke-width="3" d="M0 847H640M0 855H640"/>
+<path stroke="#b48551" stroke-width="14" stroke-dasharray="3 5" d="M0 867H640"/>
+</svg>
