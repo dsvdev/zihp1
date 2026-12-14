@@ -2,9 +2,10 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Квесты группы — Законом и хартией</title>
+<title>Журнал квестов — Законом и хартией</title>
 <link rel="icon" href="img/seal.webp">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="quests.css">
 <link rel="stylesheet" href="curtain.css">
 <link rel="preload" href="img/curtain.svg" as="image">
 <script src="curtain.js"></script>
@@ -14,45 +15,23 @@
 <nav id="sections" aria-label="Разделы"><a href="index.html">Главная</a><a href="path.html">Путь</a><a href="recap.html">Рекап</a><a href="heroes.html">Герои</a><a href="met.html">Встречи</a><a href="quests.html" aria-current="page">Квесты</a><a href="threads.html">Обещания</a><a href="journal.html">Летопись</a></nav>
 <form id="quick" action="met.html"><i data-icon="search"></i><input name="q" aria-label="Быстрый поиск" type="search" placeholder="Поиск по имени" autocomplete="off"></form>
 </div></header>
-<main class="wrap leaf">
-<section class="quests">
-<h2><i data-icon="compass"></i>Квесты группы</h2>
-<div class="quest">
-<div class="quest-copy">
-<div class="eyebrow">Задание группы <b>◆</b> В пути</div>
-<h3>Добраться до Ортвинсбурга</h3>
-<p>За спиной — неделя в дилижансе. Впереди уже видны стены столицы. Осталось вместе с колонной повозок въехать в город.</p>
-<a class="btn red" href="path.html?stop=capital"><i data-icon="map"></i>Показать на карте</a>
+<main class="quest-log">
+<div class="wrap">
+<h1><i data-icon="compass"></i>Журнал квестов</h1>
+<div class="ledger">
+<div class="quest-filters" role="group" aria-label="Статус квеста">
+<button data-filter="all">Все</button>
+<button data-filter="active">В процессе</button>
+<button data-filter="done">Выполненные</button>
+<button data-filter="failed">Проваленные</button>
 </div>
-<img src="img/road.webp" alt="">
+<div class="quest-list" role="group" aria-label="Задания группы"></div>
+<section class="quest-page" aria-live="polite" aria-atomic="true"></section>
 </div>
-<h2 class="completed-title">Выполненные квесты</h2>
-<ul class="completed">
-<li><a href="journal.html?chapter=s2&amp;leaf=5">
-<img src="img/stage-04.webp" loading="lazy" alt="">
-<small>Глава II · Перевоз</small>
-<h3>Перебраться через Чернаву</h3>
-<p>Густав и Лис привели повозку к броду. Пятеро тайком покинули Перевоз и переправились через Чернаву.</p>
-<span>Читать в летописи →</span>
-</a></li>
-<li><a href="journal.html?chapter=s4&amp;leaf=3&amp;side=2">
-<img src="img/stage-08.webp" loading="lazy" alt="">
-<small>Глава IV · Рейгерсфурт</small>
-<h3>Разобраться с призраком на мосту</h3>
-<p>Бурнослав, Лиорен, Каред и Нирра победили Дуулана. До следующего заката мост принадлежал живым.</p>
-<span>Читать в летописи →</span>
-</a></li>
-<li><a href="journal.html?chapter=s5&amp;leaf=1">
-<img src="img/stage-11.webp" loading="lazy" alt="">
-<small>Глава V · Рейгерсфурт</small>
-<h3>Разыскать Сигизмунда</h3>
-<p>Герои нашли резчика в мастерской и уговорили его укрыться в «Золотом петушке». Ночью Сигизмунд выехал из города.</p>
-<span>Читать в летописи →</span>
-</a></li>
-</ul>
-</section>
+</div>
 </main>
 <dialog aria-labelledby="heading"><div class="dbar"><button id="back">←　Назад</button><button id="close" aria-label="Закрыть">×</button></div><article></article></dialog>
 <div class="wings" aria-hidden="true"><div class="west"></div><div class="east"></div><div class="stamp"></div></div>
 <script src="atlas.js"></script><script src="book.js"></script><script src="reader.js"></script><script src="app.js"></script>
+<script src="quests.js"></script>
 </html>
