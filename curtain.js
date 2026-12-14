@@ -45,3 +45,24 @@
   depart(e,url)
  })
 })()
+
+// Shared section navigation, including the theatre header.
+document.addEventListener('DOMContentLoaded',()=>{
+ const toggle=document.querySelector('.sections-toggle')
+ const header=toggle.parentElement
+ const setOpen=open=>{
+  toggle.setAttribute('aria-expanded',String(open))
+  header.classList.toggle('sections-open',open)
+ }
+ toggle.onclick=()=>setOpen(!header.classList.contains('sections-open'))
+ document.addEventListener('click',e=>{
+  if(!header.contains(e.target)||e.target.closest('a,.options'))setOpen(false)
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&header.classList.contains('sections-open')){
+   setOpen(false)
+   toggle.focus()
+  }
+ })
+ window.addEventListener('pageshow',()=>setOpen(false))
+})

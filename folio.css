@@ -126,14 +126,20 @@
 .to-left .reverse:after{transform:none}
 @keyframes paperShade{0%,100%{opacity:0}40%{opacity:.9}68%{opacity:.5}}
 @media(max-width:850px){
- .ruler{grid-template-columns:100%}
- .ruler .recto{grid-area:2/1}
- #codex>.recto{min-height:var(--second)}
- .turn-layer{perspective:4000px}
- .turn-layer .paper-turn{width:100%;left:0;transform-origin:center}
- .turn-layer .verso{height:var(--first)}
- .turn-layer .recto{height:var(--second)}
- .face:after{animation-duration:.66s}
+ #journal{min-height:calc(100dvh - 60px)}
+ #codex>.sheet{min-height:clamp(420px,calc(100svh - 215px),800px)}
+ .sheet{overflow-wrap:anywhere}
+ .sheet .running{width:86%}
+ .sheet aside{max-width:76%}
+ .sheet aside svg:not(.doodle){width:44px}
+ .turn-layer{perspective:2200px;overflow:clip}
+ .turn-layer .paper-turn,.turn-layer .stationary{width:100%;left:0;transform-origin:left center}
+ .folio-nav{position:sticky;bottom:0;z-index:5;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:#261d19;box-shadow:0 -4px 12px #160d0844;margin:12px 0 6px}
+ .folio-nav button{padding:0 6px}
+ .toolbar label{flex:1}
+ .toolbar select{width:100%}
+ .front h1{font-size:clamp(32px,9vw,54px)}
+ .face:after{animation-duration:.48s}
 }
 .silk{z-index:3;pointer-events:none}
 #journal{overflow:clip}
@@ -141,5 +147,4 @@
 .opener .front{flex:none}
 @media(max-width:850px){
  .opener{justify-content:space-evenly}
- .turn-layer{background:linear-gradient(90deg,#bd9769,#eeddbd 8%,#f2e3c6 94%,#b29265);box-shadow:inset 0 0 32px #73462d55}
 }

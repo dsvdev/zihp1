@@ -26,6 +26,7 @@ const mark=(id,page)=>'journal.html?chapter='+id+'&leaf='+page
 const opening=id=>spreads.findIndex(s=>s.id===id)
 const saved=new URLSearchParams(location.search)
 let leaf=Math.max(0,spreads.findIndex((s,i)=>s.id===saved.get('chapter')&&i===opening(s.id)+Number(saved.get('leaf'))))
+let side=saved.get('side')==='2'?1:0
 let printMode=false
 try{printMode=localStorage.getItem('wendt-type')==='print'}catch{}
 function type(){
@@ -71,6 +72,10 @@ function measure(){
  finishTurn()
  const width=codex.getBoundingClientRect().width
  if(!width)return
+ if(compact.matches){
+  measuredWidth=width
+  return
+ }
  const ruler=document.createElement('div')
  ruler.className='ruler'+(printMode?' print':'')
  ruler.style.width=width+'px'
@@ -80,7 +85,6 @@ function measure(){
  document.body.append(ruler)
  const sizes=getComputedStyle(ruler).gridTemplateRows.split(' ')
  codex.style.setProperty('--first',Math.ceil(parseFloat(sizes[0]))+'px')
- codex.style.setProperty('--second',Math.ceil(parseFloat(sizes[1]||sizes[0]))+'px')
  ruler.remove()
  measuredWidth=width
 }
@@ -89,7 +93,7 @@ new ResizeObserver(()=>{
  cancelAnimationFrame(resizeFrame)
  resizeFrame=requestAnimationFrame(measure)
 }).observe(codex)
-compact.addEventListener('change',measure)
+compact.addEventListener('change',()=>{openLeaf(leaf,true,side);measure()})
 function finishTurn(){
  if(!flipping)return
  const {layer,animation}=flipping
@@ -113,11 +117,8 @@ function flip(previous,forward){
   return panel
  }
  if(single){
-  const oldFace=face('face obverse',previous[0])
-  oldFace.append(previous[1])
-  const reverse=face('face reverse',codex.children[0].cloneNode(true))
-  reverse.append(codex.children[1].cloneNode(true))
-  moving.append(oldFace,reverse)
+  if(!forward)layer.append(face('stationary',previous[0]))
+  moving.append(face('face obverse',forward?previous[0]:codex.children[0].cloneNode(true)))
  }else{
   const side=forward?1:0
   layer.append(face('stationary',previous[1-side]))
@@ -128,52 +129,62 @@ function flip(previous,forward){
  codex.append(layer)
  codex.classList.add('in-motion')
  const sign=forward?-1:1
- const duration=single?660:850
+ const duration=single?480:850
  const timing={duration,easing:'cubic-bezier(.42,.04,.22,1)',fill:'both'}
  const frames=[0,32,89.9,143,180].map((deg,i)=>({
   offset:[0,.22,.5,.78,1][i],
   transform:'rotateY('+sign*deg+'deg) skewY('+sign*[0,-1.7,0,1.5,0][i]+'deg)'
  }))
- const animation=moving.animate(frames,timing)
+ const singleFrames=[{transform:'rotateY(0)'},{transform:'rotateY(-100deg)'}]
+ const animation=moving.animate(single?(forward?singleFrames:singleFrames.reverse()):frames,timing)
  flipping={layer,animation}
  animation.onfinish=()=>{if(flipping?.layer===layer)finishTurn()}
 }
-function openLeaf(n,initial=false){
- if(!spreads[n]||(!initial&&n===leaf))return
+function openLeaf(n,initial=false,nextSide=0){
+ if(!spreads[n]||(!initial&&n===leaf&&nextSide===side))return
  finishTurn()
- const forward=n>leaf
+ const single=compact.matches
+ const forward=n>leaf||(n===leaf&&nextSide>side)
  const previous=[...codex.children]
  leaf=n
+ side=nextSide
  const {id}=spreads[n]
  list.value=id
- if(!initial)history.replaceState(null,'',mark(id,n-opening(id)))
+ if(!initial)history.replaceState(null,'',mark(id,n-opening(id))+(side?'&side=2':''))
  codex.innerHTML=pages[n]
- $('#folio-count').textContent='Страницы '+(n*2+1)+'–'+(n*2+2)+' из '+(spreads.length*2)
- $('#turnLeft').disabled=$('#earlier').disabled=!n
- $('#turnRight').disabled=$('#later').disabled=n===spreads.length-1
+ if(single)codex.children[1-side].remove()
+ const total=spreads.length*2
+ $('#folio-count').textContent=single?(n*2+side+1)+' из '+total:'Страницы '+(n*2+1)+'–'+(n*2+2)+' из '+total
+ $('#turnLeft').disabled=$('#earlier').disabled=!n&&(!single||!side)
+ $('#turnRight').disabled=$('#later').disabled=n===spreads.length-1&&(!single||side===1)
  $('#facts').href='#'+id
  if(!initial){
-  if(compact.matches&&codex.getBoundingClientRect().top<-80){
+  if(single&&codex.getBoundingClientRect().top<0){
    window.scrollTo({top:window.scrollY+codex.getBoundingClientRect().top-68,behavior:'instant'})
   }
   if(!reduced.matches)flip(previous,forward)
  }
 }
-$('#turnLeft').onclick=$('#earlier').onclick=()=>openLeaf(leaf-1)
-$('#turnRight').onclick=$('#later').onclick=()=>openLeaf(leaf+1)
+function stepPage(delta){
+ if(!compact.matches)return openLeaf(leaf+delta)
+ const page=leaf*2+side+delta
+ openLeaf(Math.floor(page/2),false,page%2)
+}
+$('#turnLeft').onclick=$('#earlier').onclick=()=>stepPage(-1)
+$('#turnRight').onclick=$('#later').onclick=()=>stepPage(1)
 document.addEventListener('keydown',e=>{
  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return
- if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();openLeaf(leaf+(e.key==='ArrowLeft'?-1:1))}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepPage(e.key==='ArrowLeft'?-1:1)}
 })
 let touch
 codex.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
 codex.ontouchend=e=>{
  if(!touch)return
  const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY
- if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))openLeaf(leaf+(dx<0?1:-1))
+ if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))stepPage(dx<0?1:-1)
  touch=null
 }
-openLeaf(leaf,true)
+openLeaf(leaf,true,side)
 
 Promise.all(['Quill','A','Wendt','C','Note'].map(name=>document.fonts.load('22px '+name,'Вендт 101'))).then(measure,measure)
 window.addEventListener('pageshow',()=>{if(document.fonts.status==='loaded')measure()})

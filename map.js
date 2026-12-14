@@ -195,4 +195,5 @@ function choose(id,s=chapters[id][2][0],animate=true){
 }
 $('#prev').onclick=()=>choose(selected?ids[ids.indexOf(selected)-1]:ids.at(-1))
 $('#next').onclick=()=>choose(ids[ids.indexOf(selected)+1])
-choose(selected,selectedStop,false)
+if(goal && new URLSearchParams(location.search).get('stop')===goal)choose(undefined,goal,false)
+else choose(selected,selectedStop,false)
