@@ -30,10 +30,18 @@ body{background:#171523}
 .playbill-links nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;font-size:19px}
 .playbill-links a{border-bottom:1px solid var(--line)}
 .playbill-links form{width:100%;margin-top:12px}
-@media(max-aspect-ratio:11/10){
- .view{height:min(89dvh,136vw);mask-image:linear-gradient(black 72%,transparent)}
- .bill-copy{display:grid;place-items:center;padding:0 0 max(64px,14dvh);background:none}
- .bill-copy time{font-size:min(13vw,8dvh)}
- .playbill-menu{top:12px;left:12px}
- #inscription{display:none}
+.mobile-poster{display:none}
+@media (max-aspect-ratio:11/10), (max-width:980px){
+ .bill-frame{height:auto;overflow:visible}
+ .view,.read-down{display:none}
+ .mobile-poster{display:block;width:100%;height:auto}
+ .bill-copy{position:static;background:none;padding:0 12px 0 56px;display:grid;place-items:center;min-height:72px}
+ .bill-copy time{display:flex;align-items:center;gap:.45em;font-size:clamp(28px,8.5vw,43px)}
+ .bill-copy time span{margin:0;font-size:.73em;gap:.6em}
+ .bill-copy time span:before{width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
+ .bill-copy time span:after{display:none}
+ .playbill-menu{left:10px;top:calc(100vw * 941 / 1672 + 14px)}
+ .playbill-menu .sections-toggle{width:44px;height:44px}
+ .playbill-links{top:48px}
+ .storyline{padding:18px 0 40px;border-top:1px solid #deb2734f;font-size:clamp(18px,4.7vw,22px);line-height:1.45}
 }

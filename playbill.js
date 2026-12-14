@@ -2,7 +2,7 @@
  const el=id=>document.getElementById(id)
  const scene=document.querySelector('.square')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- const portrait=matchMedia('(max-aspect-ratio:11/10)')
+ const mobile=matchMedia('(max-aspect-ratio:11/10), (max-width:980px)')
  let x=0,y=0,aimX=0,aimY=0,last=0,frame,clock=0
  const move=e=>{
   aimX=e.clientX/innerWidth*2-1
@@ -37,14 +37,14 @@
   if(!motion.matches&&!document.hidden)frame=requestAnimationFrame(paint)
  }
  function start(){
-  scene.setAttribute('viewBox',portrait.matches?'102 0 778 941':'0 0 1672 941')
   cancelAnimationFrame(frame)
+  if(mobile.matches)return
   if(motion.matches){reset();x=y=clock=0}
   last=performance.now()
   paint(last)
  }
  motion.addEventListener('change',start)
- portrait.addEventListener('change',start)
+ mobile.addEventListener('change',start)
  document.addEventListener('visibilitychange',start)
  start()
 })()
