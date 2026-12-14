@@ -18,6 +18,7 @@
 </div></header>
 <main class="playbill">
 <h1 id="game-title">Последний день прежней жизни</h1>
+<div class="bill-frame">
 <div class="view" aria-hidden="true">
 <svg class="square" viewBox="0 0 1672 941" preserveAspectRatio="none">
 <defs>
@@ -25,7 +26,11 @@
  <clipPath id="edge"><rect x="1661" width="11" height="941"/></clipPath>
  <clipPath id="stone"><path d="M959 0L958 78Q959 94 972 98Q958 103 958 129L954 299Q955 320 968 322Q952 331 954 355L952 477Q954 498 965 500Q952 506 951 532L949 668Q951 684 965 686Q948 694 949 716L946 846Q946 867 960 871Q946 877 945 904L944 941H1672V0Z"/></clipPath>
  <clipPath id="arch"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H178L231 91L228 101L180 87L138 178L135 533L139 685L157 686V693L0 746ZM138 128L155 96L139 91Z"/></clipPath>
- <clipPath id="people"><path d="M137 494Q149 481 157 496Q168 477 183 496L195 493L208 498Q221 461 237 490L246 503Q256 480 269 496Q290 465 302 500L319 489L343 487L358 495Q375 477 386 496L410 489L435 496L454 490L478 493L496 479L513 491L535 485L548 498L562 476L575 469L590 476L603 490L620 488L638 493L660 489L681 495L710 486L730 496L758 488L782 495L804 485L827 490L835 479L854 494L872 483L891 492L905 479L945 482L950 643H138Z"/></clipPath>
+ <!-- Blend in the sunlit haze above the crowd, dipping below the speaker's feet. -->
+ <filter id="feather" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/></filter>
+ <mask id="people" maskUnits="userSpaceOnUse" x="125" y="425" width="838" height="255">
+  <path fill="white" filter="url(#feather)" d="M136 444H394Q450 471 503 452H619Q649 452 672 475H806Q828 454 870 450H950V661H136Z"/>
+ </mask>
  <radialGradient id="glow"><stop stop-color="#fffad0" stop-opacity=".85"/><stop offset=".32" stop-color="#ffce76" stop-opacity=".58"/><stop offset="1" stop-color="#ff993d" stop-opacity="0"/></radialGradient>
  <linearGradient id="beam" x2="0.6" y2="1"><stop stop-color="#fff8b6" stop-opacity=".9"/><stop offset="1" stop-color="#ffdeb2" stop-opacity="0"/></linearGradient>
  <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -41,7 +46,7 @@
   </g>
  </g>
  <image id="vapor" href="img/sun-cloud.webp" x="-40" y="62" width="616" height="205" opacity=".8"/>
- <g id="audience"><use href="#painting" clip-path="url(#people)"/></g>
+ <g id="audience"><use href="#painting" mask="url(#people)"/></g>
 </g>
 <g id="portico"><use href="#painting" clip-path="url(#arch)"/></g>
 <g id="inscription"><use href="#painting" clip-path="url(#edge)" transform="translate(15047 0) scale(-8 1)"/><use href="#painting" clip-path="url(#stone)"/></g>
@@ -49,13 +54,14 @@
 </div>
 <div class="bill-copy">
 <time datetime="2026-12-20T15:00">20 декабря<span>15:00</span></time>
-<div class="storyline">
-<div><p>Неделя пути под мерный стук колёс и цокот лошадиных копыт подходит к концу. Ещё за час до прибытия на горизонте уже вырастает город, равных которому вы не могли и представить.</p>
-<p>Огромные стены скрывают бесконечные улицы с домами, лавками и ремесленными мастерскими. Тысячи людей шныряют тут и там, от босых бедняков до вельмож, одетых в роскошные шелка.</p></div>
-<div><p>Шум толпы оглушает, множество голосов сливается в какую-то незнакомую вам прежде симфонию большого… Нет, просто гигантского города.</p>
-<p>Колонна повозок растягивается на несколько улиц. Призванные выглядывают из окон дилижансов, пытаясь вдоволь насмотреться на столичные чудеса. Ваш взгляд тоже невольно цепляется за улицы Ортвинсбурга.</p>
-<p>Будущего не знает никто, но каждый понимает, что сегодня наступил последний день прежней жизни.</p></div>
 </div>
+<a class="read-down" href="#teaser" aria-label="Читать тизер"></a>
+</div>
+<div class="storyline" id="teaser">
+<p>Неделя пути под мерный стук колёс и цокот лошадиных копыт подходит к концу. Ещё за час до прибытия на горизонте уже вырастает город, равных которому вы не могли и представить.</p>
+<p>Огромные стены скрывают бесконечные улицы с домами, лавками и ремесленными мастерскими. Тысячи людей шныряют тут и там, от босых бедняков до вельмож, одетых в роскошные шелка. Шум толпы оглушает, множество голосов сливается в какую-то незнакомую вам прежде симфонию большого… Нет, просто гигантского города.</p>
+<p>Колонна повозок растягивается на несколько улиц. Призванные выглядывают из окон дилижансов, пытаясь вдоволь насмотреться на столичные чудеса. Ваш взгляд тоже невольно цепляется за улицы Ортвинсбурга.</p>
+<p>Будущего не знает никто, но каждый понимает, что сегодня наступил последний день прежней жизни.</p>
 </div>
 </main>
 <script src="playbill.js"></script>

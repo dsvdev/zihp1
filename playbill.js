@@ -2,7 +2,7 @@
  const el=id=>document.getElementById(id)
  const scene=document.querySelector('.square')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- const stacked=matchMedia('(max-aspect-ratio:13/10),(max-width:980px),(max-height:600px)')
+ const portrait=matchMedia('(max-aspect-ratio:11/10)')
  let x=0,y=0,aimX=0,aimY=0,last=0,frame,clock=0
  const move=e=>{
   aimX=e.clientX/innerWidth*2-1
@@ -24,9 +24,9 @@
   y+=(aimY-y)*ease
   // Poster coordinates are in the original 1672 by 941 frame.
   scene.style.transform='scale(1.013) rotateY('+(.45*x)+'deg) rotateX('+(-.5*y)+'deg)'
-  el('town').style.transform='translate('+(-38+6*x)+'px,'+(-27-5*y)+'px) scale(1.075,'+(stacked.matches?1.045:1.25)+')'
-  el('audience').style.transform='translate('+(-7*x)+'px,'+(-4-2*y)+'px)'
-  el('portico').style.transform='translate(-1px,'+(-15-12*y)+'px) scale('+(1.19-.08*x)+','+(stacked.matches?1.02:1.25)+')'
+  el('town').style.transform='translate('+(-38+6*x)+'px,'+(-27-5*y)+'px) scale(1.075,1.045)'
+  el('audience').style.transform='translate('+(-6*x)+'px,'+(-2*y)+'px)'
+  el('portico').style.transform='translate(-1px,'+(-15-12*y)+'px) scale('+(1.19-.08*x)+',1.035)'
   el('inscription').style.transform='translate('+(-16-15*x)+'px,'+(-4-4*y)+'px) scale(.99,1.015)'
   const drift=Math.sin(clock*.16)*180+x*55
   const light=.22+.68*Math.abs(drift)/235+.09*Math.sin(clock*.83)+.1*y
@@ -37,13 +37,14 @@
   if(!motion.matches&&!document.hidden)frame=requestAnimationFrame(paint)
  }
  function start(){
+  scene.setAttribute('viewBox',portrait.matches?'102 0 778 941':'0 0 1672 941')
   cancelAnimationFrame(frame)
   if(motion.matches){reset();x=y=clock=0}
   last=performance.now()
   paint(last)
  }
  motion.addEventListener('change',start)
- stacked.addEventListener('change',start)
+ portrait.addEventListener('change',start)
  document.addEventListener('visibilitychange',start)
  start()
 })()
