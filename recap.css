@@ -58,9 +58,7 @@ dialog{color:var(--ink)}
 #scene{padding:10px}#scene h1{font-size:28px;margin:6px 0}#scene p,#scene a{font-size:16px;margin-bottom:5px}
 }
 @media(prefers-reduced-motion:no-preference){
-#illustration img{animation:light .42s ease-out}
 #scene h1,#scene p{animation:reveal .36s ease-out}
-@keyframes light{from{filter:brightness(.5)}}
 @keyframes reveal{from{opacity:.2;transform:translateY(6px)}}
 }
 .drape{mask-image:linear-gradient(to right,transparent,#000 22%)}
@@ -109,3 +107,21 @@ dialog{color:var(--ink)}
  #recap:has(.sections-open){grid-template-rows:auto 1fr 58px}
  #recap header:has(.sections-toggle){min-height:48px;padding-block:0}
 }
+
+/* Each room has a pair of sliding flats, two sets of puppets and a gilded aperture. */
+#illustration{position:relative;overflow:hidden;background:#291722;perspective-origin:50% 50%}
+.paper-set,.corridor,.backdrop,.puppets,.portal{position:absolute;inset:0;pointer-events:none}
+.paper-set,.corridor{transform-style:preserve-3d}
+.backdrop,.puppets,.portal{backface-visibility:hidden}
+.west-panel{clip-path:inset(0 49.87% 0 0)}
+.east-panel{clip-path:inset(0 0 0 49.87%)}
+.backdrop:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 42%,#28131b44 100%)}
+.portal,.inner-arch{background:url(img/playhouse.svg) center/100% 100% no-repeat}
+.portal{box-shadow:inset 0 0 30px #260b0c88}
+.portal:after{content:'';position:absolute;inset:0;background:#160e20;opacity:var(--dim,0)}
+.corridor .inner-arch{inset:-1px;transform:translateZ(calc(var(--stride)*-.52));box-shadow:none}
+.corridor>div{position:absolute;box-shadow:inset 0 0 42px #120916;backface-visibility:hidden}
+.corridor .side-l,.corridor .side-r{inset:0 auto 0 0;width:var(--stride);transform-origin:left;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#230e19,#913e38 5%,#43131f 12%,#200e18 15%,#d89b55 15.3%,#623925 16%)}
+.corridor .side-r{left:auto;right:0;transform-origin:right;transform:rotateY(-90deg);background-position:right}
+.floor,.ceiling{inset:auto 0 0;height:var(--stride);transform-origin:bottom;transform:rotateX(90deg);background:repeating-linear-gradient(0deg,#48231c,#ab6940 2%,#70432e 8%,#2d1516 8.6%)}
+.ceiling{top:0;bottom:auto;transform-origin:top;transform:rotateX(-90deg);background:repeating-linear-gradient(0deg,#160d19,#46212a 18%,#9f693d 19%,#32141b 20%)}

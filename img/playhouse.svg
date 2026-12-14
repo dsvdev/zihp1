@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="wood" x2="0" y2="1">
+   <stop stop-color="#221021"/><stop offset=".45" stop-color="#752e26"/><stop offset="1" stop-color="#2b1322"/>
+  </linearGradient>
+  <linearGradient id="foil" x2="0" y2="1">
+   <stop stop-color="#ab6930"/><stop offset=".43" stop-color="#ffe9a4"/><stop offset="1" stop-color="#b26731"/>
+  </linearGradient>
+  <path id="star" d="M0 -12 2 -3 9 -7 4 0 10 5 2 4 0 13 -2 4 -10 5 -4 0 -9 -7 -2 -3Z" fill="url(#foil)"/>
+  <g id="wing">
+   <path d="M-50 -40H500V9H126Q35 10 15 139V539H-50Z" fill="url(#wood)" stroke="#d4a961" stroke-width="3"/>
+   <path d="M9 538V79Q18 19 75 7H452M8 84Q14 61 43 58Q76 54 72 29Q68 15 53 24Q44 32 56 39Q68 41 65 30M10 100Q20 78 46 69M85 28Q95 9 145 8" stroke="#d89e56" stroke-width="2.5" fill="none"/>
+   <path d="M132 9Q190 37 248 9Q306 37 364 9Q415 34 473 9" stroke="#d59a50" stroke-width="1.6" fill="none"/>
+   <use href="#star" x="190" y="23"/><use href="#star" x="306" y="23"/><use href="#star" x="421" y="22"/>
+   <path d="M-15 503Q38 505 57 527L500 529V570H-15Z" fill="url(#wood)" stroke="#cc9457" stroke-width="3"/>
+  </g>
+ </defs>
+ <use href="#wing"/><use href="#wing" transform="translate(1000 0) scale(-1 1)"/>
+ <path d="M457 5Q481 8 500 42Q519 8 543 5Z" fill="url(#wood)" stroke="#c58d50" stroke-width="2"/>
+ <use href="#star" x="500" y="19"/>
+</svg>
