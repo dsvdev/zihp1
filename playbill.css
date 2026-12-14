@@ -30,11 +30,10 @@ body{background:#171523}
 .playbill-links nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;font-size:19px}
 .playbill-links a{border-bottom:1px solid var(--line)}
 .playbill-links form{width:100%;margin-top:12px}
-.mobile-poster{display:none}
 @media (max-aspect-ratio:11/10), (max-width:980px){
  .bill-frame{height:auto;overflow:visible}
- .view,.read-down{display:none}
- .mobile-poster{display:block;width:100%;height:auto}
+ .read-down{display:none}
+ .view{position:relative;width:100%;aspect-ratio:1672/941;z-index:0}
  .bill-copy{position:static;background:none;padding:0 12px 0 56px;display:grid;place-items:center;min-height:72px}
  .bill-copy time{display:flex;align-items:center;gap:.45em;font-size:clamp(28px,8.5vw,43px)}
  .bill-copy time span{margin:0;font-size:.73em;gap:.6em}
