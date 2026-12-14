@@ -2,7 +2,7 @@
  const el=id=>document.getElementById(id)
  const scene=document.querySelector('.square')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- const mobile=matchMedia('(max-aspect-ratio:11/10), (max-width:980px)')
+ const mobile=matchMedia('(max-aspect-ratio:11/10), (max-width:1000px)')
  let x=0,y=0,aimX=0,aimY=0,last=0,frame,clock=0
  let tracking=false
  const view=scene.parentElement

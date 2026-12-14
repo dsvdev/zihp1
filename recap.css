@@ -56,7 +56,7 @@ dialog{color:var(--ink)}
 #earlier{justify-content:flex-start;padding-left:12px}
 }
 @media(max-height:520px) and (orientation:landscape){
-#recap{grid-template-columns:1fr 1fr;grid-template-rows:48px 1fr 58px}
+#recap{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 58px}
 #theatre{align-self:center}.set{width:100%;height:auto}
 #recap header,.controls{grid-column:1/-1;height:auto}
 .controls{display:flex;padding:5px 0}
@@ -107,10 +107,6 @@ dialog{color:var(--ink)}
  #recap header #contents span{display:none}
  #recap header #home span{font-size:16px}
  #recap header #sections{width:100%}
-}
-@media(max-height:520px) and (orientation:landscape){
- #recap:has(.sections-open){grid-template-rows:auto 1fr 58px}
- #recap header:has(.sections-toggle){min-height:48px;padding-block:0}
 }
 
 /* Backlit cutouts. The background shines through real openings in every set. */
