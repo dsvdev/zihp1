@@ -231,11 +231,18 @@ nav a[aria-current]{color:var(--wax);box-shadow:inset 0 -2px var(--wax)}
 .sections-toggle:before{content:'';width:17px;height:2px;background:currentColor;box-shadow:0 -6px,0 6px}
 header .sections-toggle:enabled:hover,.sections-toggle[aria-expanded=true]{background:#a13b29;color:#fff}
 .sections-toggle[aria-expanded=true]:before{box-shadow:none}
-.playbill-menu .sections-toggle{display:flex}
 @media(min-width:1001px){
- .bar{width:min(95%,1380px);gap:10px}
- .bar nav{font-size:clamp(16px,1.46vw,20px);gap:clamp(10px,1.2vw,22px)}
+ :root{--bar-height:86px}
+ :is(.bar,#recap header:has(#sections)){
+  display:grid;grid-template-columns:clamp(240px,22vw,320px) 1fr clamp(150px,14vw,200px);
+  width:min(95%,1380px);margin-inline:auto;height:var(--bar-height);padding:0;gap:10px
+ }
+ :is(.bar,#recap header:has(#sections)) #sections{
+  justify-self:center;font-size:clamp(16px,1.46vw,20px);gap:clamp(10px,1.2vw,22px);white-space:nowrap
+ }
+ .bar #quick{justify-self:end;width:100%;font-size:clamp(16px,1.4vw,19px)}
 }
+@media(min-width:1001px) and (max-height:800px){:root{--bar-height:68px}}
 @media(max-width:1000px){
  .bar,.playbill-menu,#recap header:has(.sections-toggle){
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;

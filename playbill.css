@@ -21,16 +21,26 @@ body{background:#171523}
 .storyline p:first-child:first-letter{float:left;font:600 3.2em/.85 C;color:#ffda99;margin:.05em .08em 0 0}
 .storyline p:last-child{font-style:italic;color:#ffdcaa;margin:0}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.playbill-menu{position:absolute;top:0;left:0;padding:var(--menu-inset);z-index:5}
+@media(min-width:1001px){
+ #top{position:absolute;inset:0 0 auto;z-index:5;color:#fff4db;background:#191525cf;backdrop-filter:blur(8px);box-shadow:inset 0 -1px #e4bd7f55}
+ .view{background:#242038 url(img/ortvinsburg.webp) top center/100% 100% no-repeat}
+ .square{top:var(--bar-height);height:calc(100% - var(--bar-height))}
+ .playbill-links{display:contents}
+ #top a:hover,#top nav a[aria-current]{color:#ffda99}
+ #top nav a[aria-current]{box-shadow:inset 0 -2px currentColor}
+ #top form{border-color:#e4bd7f88}
+ #top input::placeholder{color:#f3e8d0cc}
+}
+@media(max-width:1000px){
+ .playbill-menu{position:relative;z-index:5}
+ .playbill-menu .brand{color:#fff4db}
 .playbill-links{display:none;position:absolute;top:60px;left:12px;padding:16px 24px 20px;width:min(330px,94vw);max-height:calc(100dvh - 92px);overflow:auto;background:var(--paper);box-shadow:inset 0 0 0 5px #f4e3bf,inset 0 0 0 6px #8e633987,0 14px 36px #16102266}
 .sections-open .playbill-links{display:block}
 .playbill-links nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;font-size:19px}
 .playbill-links a{border-bottom:1px solid var(--line)}
 .playbill-links form{width:100%;margin-top:12px}
-.playbill-menu .brand{display:none;color:#fff4db}
-@media(max-width:1000px){
- .playbill-menu{position:relative}
- .playbill-menu .brand{display:flex}
+ .playbill-menu.sections-open #sections{display:grid;padding:0}
+ .playbill-menu.sections-open #quick{margin-bottom:0}
 }
 @media (max-aspect-ratio:11/10), (max-width:1000px){
  .bill-frame{height:auto;overflow:visible}

@@ -76,7 +76,15 @@ dialog{color:var(--ink)}
 #scene p{font-size:17px;margin-bottom:8px}
 .controls{padding-bottom:8px}
 }
-#recap header nav{gap:clamp(13px,2.1vw,35px);font-size:18px}
+@media(min-width:1001px){
+ #recap header #home{display:none}
+ #recap header .brand{font-family:RecapTitle;white-space:nowrap}
+ #recap header .options{justify-self:end;white-space:nowrap;font-size:clamp(16px,1.4vw,18px)}
+ #recap header{border:0;box-shadow:0 1px #deb2734f}
+}
+@media(max-width:1000px){
+ #recap header .brand,#recap header #sections a:first-child{display:none}
+}
 #recap nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -1px var(--gold)}
 @media(max-width:960px){#contents span,#home span{display:none}}
 @media(max-width:760px){
