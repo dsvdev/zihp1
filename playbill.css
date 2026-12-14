@@ -1,0 +1,57 @@
+body{background:#171523}
+#game-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);margin:0}
+.playbill{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;display:flex;flex-direction:column;color:#fff4db}
+.view{touch-action:pan-y pinch-zoom;position:relative;flex:1;overflow:hidden;z-index:-1;background:#242038;perspective:max(1200px,100vw)}
+.square{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 45%;display:block}
+#town{transform:translate(-38px,-27px) scale(1.075,1.25)}
+#portico{transform:translate(-1px,-15px) scale(1.19,1.25)}
+#inscription{transform:translate(-16px,-4px) scale(.99,1.015)}
+.view:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 16% 21%,transparent 10%,#30254c 100%);opacity:var(--shade,.1)}
+#shafts{transform-origin:268px 164px}
+.bill-copy{position:relative;display:grid;grid-template-columns:22% 1fr;width:100%;align-items:center;padding:1vh 4vw 2.8vh;gap:3vw;text-shadow:0 2px 6px #100f21}
+.bill-copy:before{content:'';position:absolute;inset:-10vh 0 0;z-index:-1;background:linear-gradient(transparent,#171523 10.1vh)}
+.bill-copy time{font:500 clamp(38px,4.1vw,90px)/1 C;letter-spacing:-.05em;text-align:center;white-space:nowrap}
+.bill-copy time span{display:flex;align-items:center;justify-content:center;gap:.45em;font:500 .68em/1.1 A;color:#ffda99;margin-top:.25em;letter-spacing:.035em}
+.bill-copy time span:before,.bill-copy time span:after{content:'';width:19%;height:1px;background:linear-gradient(90deg,transparent,#e0af77)}
+.bill-copy time span:after{transform:rotate(180deg)}
+.storyline{display:grid;grid-template-columns:45fr 55fr;column-gap:3vw;font:400 clamp(16px,min(1.28vw,2.1vh),26px)/1.31 A;text-wrap:pretty}
+.storyline p{margin:0 0 .45em}
+.storyline p:last-child{margin-bottom:0}
+.storyline div:last-child p:last-child{font-style:italic;color:#ffdcaa;margin:0}
+.playbill-menu{position:absolute;top:max(14px,2.5vh);left:2vw;z-index:5}
+.playbill-menu .sections-toggle{display:grid;place-items:center;width:46px;height:46px;color:#ffe9bc;background:#211e33b8;border:1px solid #ffdfa777;border-radius:50%;box-shadow:0 2px 12px #23172c44}
+.playbill-menu .sections-toggle:before{content:'';width:19px;height:1px;background:currentColor;box-shadow:0 -6px,0 6px}
+.playbill-menu .sections-toggle:hover,.playbill-menu.sections-open .sections-toggle{background:#782d21;color:#fff}
+.playbill-links{display:none;position:absolute;top:56px;left:0;padding:16px 24px 20px;width:min(330px,94vw);max-height:calc(100dvh - 92px);overflow:auto;background:var(--paper);box-shadow:inset 0 0 0 5px #f4e3bf,inset 0 0 0 6px #8e633987,0 14px 36px #16102266}
+.sections-open .playbill-links{display:block}
+.playbill-links nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;font-size:19px}
+.playbill-links a{border-bottom:1px solid var(--line)}
+.playbill-links form{width:100%;margin-top:12px}
+@media(min-aspect-ratio:2/1){
+ .storyline{font-size:clamp(16px,2.25vh,26px)}
+}
+@media(max-aspect-ratio:13/10),(max-width:980px),(max-height:600px){
+ #town{transform:translate(-38px,-27px) scale(1.075,1.045)}
+ #portico{transform:translate(-1px,-15px) scale(1.19,1.02)}
+ .view{position:relative;width:100%;min-height:56.3vw;max-height:76vw}
+ .bill-copy{padding:0 5vw 32px;display:block;margin-top:0}
+ .bill-copy:before{top:-8vw;background:linear-gradient(transparent,#171523 8vw)}
+ .bill-copy time{display:flex;align-items:center;justify-content:center;gap:.42em;font-size:clamp(36px,6vw,65px);margin-bottom:20px}
+ .bill-copy time span{margin:0;gap:.55em}
+ .bill-copy time span:before{width:6px;height:6px;transform:rotate(45deg);background:currentColor}
+ .bill-copy time span:after{display:none}
+ .storyline{font-size:clamp(17px,2.4vw,23px);line-height:1.36}
+ #inscription{transform:translate(-16px,-4px) scale(.99,1.015)}
+}
+@media(max-width:680px){
+ .storyline{display:block;font-size:clamp(16px,1.94dvh,18px)}
+ .storyline div+div{margin-top:.45em}
+ .playbill-menu{top:8px;left:8px}
+ .playbill-menu .sections-toggle{width:42px;height:42px}
+ .bill-copy time{font-size:clamp(35px,10vw,50px)}
+ .bill-copy{padding:0 5vw max(16px,env(safe-area-inset-bottom))}
+}
+@media(min-width:681px) and (max-aspect-ratio:4/5){
+ .storyline{display:block;max-width:62ch;margin:auto}
+ .storyline div+div{margin-top:.45em}
+}

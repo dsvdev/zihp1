@@ -5,35 +5,60 @@
 <title>Последний день прежней жизни · 20 декабря — Законом и хартией</title>
 <link rel="icon" href="img/seal.webp">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="playbill.css">
+<link rel="preload" href="img/ortvinsburg.webp" as="image">
 <link rel="stylesheet" href="curtain.css">
 <link rel="preload" href="img/curtain.svg" as="image">
 <script src="curtain.js"></script>
-<header id="top"><div class="wrap bar">
-<a class="brand" href="index.html" aria-label="Законом и хартией — Анонс"><img src="img/seal.webp" alt="">Законом и хартией</a>
-<button class="sections-toggle" aria-expanded="false" aria-controls="sections">Меню</button>
+<header id="top"><div class="playbill-menu">
+<button class="sections-toggle" aria-expanded="false" aria-controls="sections" aria-label="Меню разделов"></button>
+<div class="playbill-links">
 <nav id="sections" aria-label="Разделы"><a href="index.html" aria-current="page">Главная</a><a href="path.html">Путь</a><a href="recap.html">Рекап</a><a href="heroes.html">Герои</a><a href="met.html">Встречи</a><a href="quests.html">Квесты</a><a href="journal.html">Летопись</a></nav>
-<form id="quick" action="met.html"><i data-icon="search"></i><input name="q" aria-label="Быстрый поиск" type="search" placeholder="Поиск по имени" autocomplete="off"></form>
+<form id="quick" action="met.html"><i data-icon="search"></i><input name="q" aria-label="Быстрый поиск" type="search" placeholder="Поиск по имени" autocomplete="off"></form></div>
 </div></header>
-<main class="announcement">
-<section class="premiere" aria-labelledby="game-title">
-<div class="poster"><img src="img/ortvinsburg.webp" fetchpriority="high" alt="Утро в Ортвинсбурге. На залитой солнцем площади собралась толпа."></div>
-<div class="wrap">
-<div class="invite">
+<main class="playbill">
 <h1 id="game-title">Последний день прежней жизни</h1>
-<div class="eyebrow"><span class="star"></span>Следующая игра <b>◆</b> Глава VII</div>
-<time datetime="2026-12-20T15:00">20 декабря<span>Воскресенье <em>◆</em> 15:00</span></time>
-<div class="actions"><a class="btn red" href="recap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke-linejoin="round"/></svg>Смотреть рекап</a><a class="btn" href="#minute"><i data-icon="book"></i>Вспомнить за минуту</a></div>
-</div></div>
-</section>
-<section class="teaser wrap" aria-labelledby="arrival">
-<h2 id="arrival">Ортвинсбург</h2>
-<p>Неделя пути под мерный стук колёс и цокот лошадиных копыт подходит к концу. Ещё за час до прибытия на горизонте уже вырастает город, равных которому вы не могли и представить.</p>
-<p>Огромные стены скрывают бесконечные улицы с домами, лавками и ремесленными мастерскими. Тысячи людей шныряют тут и там, от босых бедняков до вельмож, одетых в роскошные шелка. Шум толпы оглушает, множество голосов сливается в какую-то незнакомую вам прежде симфонию большого… Нет, просто гигантского города.</p>
+<div class="view" aria-hidden="true">
+<svg class="square" viewBox="0 0 1672 941" preserveAspectRatio="none">
+<defs>
+ <image id="painting" href="img/ortvinsburg.webp" width="1672" height="941"/>
+ <clipPath id="edge"><rect x="1661" width="11" height="941"/></clipPath>
+ <clipPath id="stone"><path d="M959 0L958 78Q959 94 972 98Q958 103 958 129L954 299Q955 320 968 322Q952 331 954 355L952 477Q954 498 965 500Q952 506 951 532L949 668Q951 684 965 686Q948 694 949 716L946 846Q946 867 960 871Q946 877 945 904L944 941H1672V0Z"/></clipPath>
+ <clipPath id="arch"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H178L231 91L228 101L180 87L138 178L135 533L139 685L157 686V693L0 746ZM138 128L155 96L139 91Z"/></clipPath>
+ <clipPath id="people"><path d="M137 494Q149 481 157 496Q168 477 183 496L195 493L208 498Q221 461 237 490L246 503Q256 480 269 496Q290 465 302 500L319 489L343 487L358 495Q375 477 386 496L410 489L435 496L454 490L478 493L496 479L513 491L535 485L548 498L562 476L575 469L590 476L603 490L620 488L638 493L660 489L681 495L710 486L730 496L758 488L782 495L804 485L827 490L835 479L854 494L872 483L891 492L905 479L945 482L950 643H138Z"/></clipPath>
+ <radialGradient id="glow"><stop stop-color="#fffad0" stop-opacity=".85"/><stop offset=".32" stop-color="#ffce76" stop-opacity=".58"/><stop offset="1" stop-color="#ff993d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="beam" x2="0.6" y2="1"><stop stop-color="#fff8b6" stop-opacity=".9"/><stop offset="1" stop-color="#ffdeb2" stop-opacity="0"/></linearGradient>
+ <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<g id="town">
+ <use href="#painting"/>
+ <g id="daylight" style="mix-blend-mode:screen">
+  <circle cx="268" cy="164" r="209" fill="url(#glow)"/>
+  <g id="shafts" filter="url(#soft)" fill="url(#beam)">
+   <path d="M254 146L293 155L856 471L713 506Z"/>
+   <path d="M248 152L285 168L653 562L530 530Z"/>
+   <path d="M237 164L252 167L458 555L397 571Z"/>
+  </g>
+ </g>
+ <image id="vapor" href="img/sun-cloud.webp" x="-40" y="62" width="616" height="205" opacity=".8"/>
+ <g id="audience"><use href="#painting" clip-path="url(#people)"/></g>
+</g>
+<g id="portico"><use href="#painting" clip-path="url(#arch)"/></g>
+<g id="inscription"><use href="#painting" clip-path="url(#edge)" transform="translate(15047 0) scale(-8 1)"/><use href="#painting" clip-path="url(#stone)"/></g>
+</svg>
+</div>
+<div class="bill-copy">
+<time datetime="2026-12-20T15:00">20 декабря<span>15:00</span></time>
+<div class="storyline">
+<div><p>Неделя пути под мерный стук колёс и цокот лошадиных копыт подходит к концу. Ещё за час до прибытия на горизонте уже вырастает город, равных которому вы не могли и представить.</p>
+<p>Огромные стены скрывают бесконечные улицы с домами, лавками и ремесленными мастерскими. Тысячи людей шныряют тут и там, от босых бедняков до вельмож, одетых в роскошные шелка.</p></div>
+<div><p>Шум толпы оглушает, множество голосов сливается в какую-то незнакомую вам прежде симфонию большого… Нет, просто гигантского города.</p>
 <p>Колонна повозок растягивается на несколько улиц. Призванные выглядывают из окон дилижансов, пытаясь вдоволь насмотреться на столичные чудеса. Ваш взгляд тоже невольно цепляется за улицы Ортвинсбурга.</p>
-<p>Будущего не знает никто, но каждый понимает, что сегодня наступил последний день прежней жизни.</p>
-<a class="under" href="path.html">Открыть карту →</a>
-</section>
+<p>Будущего не знает никто, но каждый понимает, что сегодня наступил последний день прежней жизни.</p></div>
+</div>
+</div>
 </main>
+<script src="playbill.js"></script>
 <dialog aria-labelledby="heading"><div class="dbar"><button id="back">←　Назад</button><button id="close" aria-label="Закрыть">×</button></div><article></article></dialog>
 <div class="wings" aria-hidden="true"><div class="west"></div><div class="east"></div><div class="stamp"></div></div>
 <script src="atlas.js"></script><script src="book.js"></script><script src="reader.js"></script><script src="app.js"></script>
