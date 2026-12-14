@@ -6,6 +6,7 @@
 <link rel="icon" href="img/seal.webp">
 <link rel="stylesheet" href="style.css?v=menu7">
 <link rel="stylesheet" href="curtain.css">
+<link rel="stylesheet" href="cast.css">
 <link rel="preload" href="img/curtain.svg" as="image">
 <script src="curtain.js"></script>
 <header id="top"><div class="wrap bar">
@@ -14,10 +15,17 @@
 <nav id="sections" aria-label="Разделы"><a href="index.html">Главная</a><a href="path.html">Путь</a><a href="recap.html">Рекап</a><a href="heroes.html" aria-current="page">Герои</a><a href="met.html">Встречи</a><a href="quests.html">Квесты</a><a href="journal.html">Летопись</a></nav>
 <form id="quick" action="met.html"><i data-icon="search"></i><input name="q" aria-label="Быстрый поиск" type="search" placeholder="Поиск по имени" autocomplete="off"></form>
 </div></header>
-<main class="wrap leaf">
-<section id="heroes"><h2>Герои</h2><div id="portraits"></div><div id="companions"></div></section>
+<main id="company">
+<div class="stage">
+<div class="valley"></div>
+<div class="deck"></div>
+<div class="drapery" aria-hidden="true"></div>
+<h1>Действующие лица</h1>
+<div id="players"></div>
+</div>
+<div id="company-notes"></div>
 </main>
 <dialog aria-labelledby="heading"><div class="dbar"><button id="back">←　Назад</button><button id="close" aria-label="Закрыть">×</button></div><article></article></dialog>
 <div class="wings" aria-hidden="true"><div class="west"></div><div class="east"></div><div class="stamp"></div></div>
-<script src="atlas.js"></script><script src="book.js"></script><script src="reader.js"></script><script src="app.js"></script>
+<script src="atlas.js"></script><script src="book.js"></script><script src="reader.js?v=cast1"></script><script src="cast.js"></script><script src="app.js"></script>
 </html>

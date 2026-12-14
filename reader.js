@@ -68,7 +68,8 @@ function show(){
   all('article a')[saved.index]?.focus({preventScroll:true})
  }else $('#close').focus({preventScroll:true})
  dialog.scrollTop=saved?.id===id?saved.top:0
- $('#back').textContent=depth?'←　Назад':($('#recap')?'←　К сцене':'←　К атласу')
+ $('#back').textContent=depth?'←　Назад':($('#recap,#company')?'←　К сцене':'←　К атласу')
+ dialog.dispatchEvent(new CustomEvent('reader:show',{detail:id}))
 }
 document.addEventListener('click',e=>{
  let a=e.target.closest('a')
