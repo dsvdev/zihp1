@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -275 2000 1100" preserveAspectRatio="none">
+<path fill-rule="evenodd" d="M-500 -275H1500V825H-500ZM3 3H997V547H3Z"/>
+<defs>
+ <g id="gate">
+  <path d="M0 0H510V44Q208 48 170 251V516H0ZM106 232H189V257H106ZM80 206H199V220H80ZM146 75L317 58L320 70L230 142L205 177L180 191L153 110Z" fill-rule="nonzero"/>
+  <path d="M0 344L87 289L130 320L148 285L177 320L192 284L218 335L204 332V410L232 396L272 425V509H0Z"/>
+ </g>
+</defs>
+<use href="#gate"/><use href="#gate" transform="translate(1000 0) scale(-1 1)"/>
+<path d="M0 520L200 417L390 431L540 430L790 417L1000 401V550H0Z"/>
+</svg>

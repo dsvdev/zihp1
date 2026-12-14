@@ -108,20 +108,18 @@ dialog{color:var(--ink)}
  #recap header:has(.sections-toggle){min-height:48px;padding-block:0}
 }
 
-/* Each room has a pair of sliding flats, two sets of puppets and a gilded aperture. */
-#illustration{position:relative;overflow:hidden;background:#291722;perspective-origin:50% 50%}
-.paper-set,.corridor,.backdrop,.puppets,.portal{position:absolute;inset:0;pointer-events:none}
-.paper-set,.corridor{transform-style:preserve-3d}
-.backdrop,.puppets,.portal{backface-visibility:hidden}
-.west-panel{clip-path:inset(0 49.87% 0 0)}
-.east-panel{clip-path:inset(0 0 0 49.87%)}
-.backdrop:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 42%,#28131b44 100%)}
-.portal,.inner-arch{background:url(img/playhouse.svg) center/100% 100% no-repeat}
-.portal{box-shadow:inset 0 0 30px #260b0c88}
-.portal:after{content:'';position:absolute;inset:0;background:#160e20;opacity:var(--dim,0)}
-.corridor .inner-arch{inset:-1px;transform:translateZ(calc(var(--stride)*-.52));box-shadow:none}
-.corridor>div{position:absolute;box-shadow:inset 0 0 42px #120916;backface-visibility:hidden}
-.corridor .side-l,.corridor .side-r{inset:0 auto 0 0;width:var(--stride);transform-origin:left;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#230e19,#913e38 5%,#43131f 12%,#200e18 15%,#d89b55 15.3%,#623925 16%)}
-.corridor .side-r{left:auto;right:0;transform-origin:right;transform:rotateY(-90deg);background-position:right}
-.floor,.ceiling{inset:auto 0 0;height:var(--stride);transform-origin:bottom;transform:rotateX(90deg);background:repeating-linear-gradient(0deg,#48231c,#ab6940 2%,#70432e 8%,#2d1516 8.6%)}
-.ceiling{top:0;bottom:auto;transform-origin:top;transform:rotateX(-90deg);background:repeating-linear-gradient(0deg,#160d19,#46212a 18%,#9f693d 19%,#32141b 20%)}
+/* Backlit cutouts. The background shines through real openings in every set. */
+#illustration{position:relative;overflow:hidden;perspective-origin:50% 40%;background:radial-gradient(ellipse at 50% 40%,#fffdef 1%,#ffe8ab 12%,#f2b567 40%,#974a3c 75%)}
+.paper-set{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;--amber:#eab46f;--umber:#87432f;--edge:#381e24}
+.paper-set[data-light=night]{--amber:#81a6a7;--umber:#365161;--edge:#101e31}
+.sheet3d{will-change:transform;position:absolute;inset:0;transform-origin:50% 40%;pointer-events:none}
+.paper-cut{filter:drop-shadow(0 2px 2px #35130e78)}
+.paper-cut:before{content:'';position:absolute;inset:-50%;background:linear-gradient(165deg,var(--umber),var(--amber) 51%,var(--umber)),url(img/paper.jpg);background-blend-mode:multiply;mask:var(--cut) center/100% 100% no-repeat}
+.wood-cut{--cut:url(img/woodcut.svg)}
+.town-cut{--cut:url(img/towncut.svg)}
+.canopy{--cut:url(img/boughs.svg)}
+.canopy:before{background-image:linear-gradient(var(--edge),var(--umber) 57%,var(--edge)),url(img/paper.jpg)}
+.footlights:before{inset:0 0 -3%;mask:none;clip-path:polygon(0 72%,14% 82%,25% 86%,37% 88%,48% 86%,62% 89%,77% 85%,92% 79%,100% 74%,100% 100%,0 100%);background-image:linear-gradient(var(--amber) 76%,var(--umber) 93%,var(--edge)),url(img/paper.jpg)}
+.gauze{inset:-50%;transform-origin:50% 45%;background:radial-gradient(ellipse at 50% 45%,#fff4c4 0%,#ffce87 57%,#d06b40);pointer-events:none}
+.paper-set[data-light=night] .gauze{inset:-50%;transform-origin:50% 45%;background:radial-gradient(ellipse at 50% 45%,#fce5b1,#78a6b0 60%,#43546c)}
+.gauze{will-change:transform,opacity}
