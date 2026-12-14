@@ -1,21 +1,21 @@
 ;(()=>{
  const quests=[
-  {id:'capital',status:'active',place:'Тракт в Ортвинсбург',image:'road',
+  {id:'capital',status:'active',place:'Тракт в Ортвинсбург',
    title:'Добраться до Ортвинсбурга',
    text:'Неделя в дилижансе подходит к концу. До города ещё час пути, а над горизонтом уже высятся стены столицы.',
    steps:[['Покинуть Рейгерсфурт в дилижансе Призыва',true],['Въехать в Ортвинсбург вместе с колонной',false]],
    href:'path.html?stop=capital',action:'Показать на карте'},
-  {id:'sigismund',status:'done',place:'Глава V · Рейгерсфурт',image:'stage-11',
+  {id:'sigismund',status:'done',place:'Глава V · Рейгерсфурт',
    title:'Разыскать Сигизмунда',
    text:'Герои нашли резчика в мастерской и уговорили его укрыться в «Золотом петушке». Ночью Сигизмунд сам сел на козлы и выехал из города.',
    steps:[['Найти Сигизмунда в его мастерской',true]],
    href:'journal.html?chapter=s5&leaf=1'},
-  {id:'bridge',status:'done',place:'Глава IV · Рейгерсфурт',image:'stage-08',
+  {id:'bridge',status:'done',place:'Глава IV · Рейгерсфурт',
    title:'Разобраться с призраком на мосту',
    text:'Бурнослав, Лиорен, Каред и Нирра победили Дуулана. До следующего заката мост принадлежал живым.',
    steps:[['Освободить проход по мосту',true]],
    href:'journal.html?chapter=s4&leaf=3&side=2'},
-  {id:'river',status:'done',place:'Глава II · Перевоз',image:'stage-04',
+  {id:'river',status:'done',place:'Глава II · Перевоз',
    title:'Перебраться через Чернаву',
    text:'К броду привели повозку. Густав и Лис забрали пятерых, и все вместе они тайком уехали из Перевоза.',
    steps:[['Расчистить брод от разбойников',true],['Переправиться через Чернаву',true]],
@@ -40,7 +40,7 @@
   for(const button of list.children)button.setAttribute('aria-pressed',String(button.dataset.id===selected))
   page.dataset.status=q.status
   page.innerHTML=`
-   <img class="quest-art" src="img/${q.image}.webp" alt="">
+   <img class="quest-art" src="img/quest-${q.id}.webp" alt="">
    <div class="quest-body">
     <div class="quest-meta"><small>${q.place}</small><strong>${states[q.status][1]}</strong></div>
     <h2>${q.title}</h2>

@@ -19,7 +19,6 @@ $('#portraits').innerHTML=heroes.slice(0,4).map(id=>'<a href="#'+id+'">'+portrai
 $('#companions').innerHTML=card('burn')+card('lis')
 }
 
-if($('#notes'))$('#notes').innerHTML=threads.map(note).join('')
 const [place,chapter]=all('select'), query=$('#met input'), quick=$('#quick input')
 if(query){
 query.value=quick.value=new URLSearchParams(location.search).get('q')||''
@@ -37,7 +36,7 @@ function search(reset=true){
  }).sort((a,b)=>Number(norm(people[b][0]).includes(q))-Number(norm(people[a][0]).includes(q)))
  const named=q&&matches.filter(id=>norm(people[id][0]).includes(q))
  if(named.length)matches.splice(0,matches.length,...named)
- let found=q?allowed.filter(id=>match([locationOf(id),...chapters[id],minute[id],...(book[id]||[]),...threads.filter(t=>t[0]===id)].join(' '))):[]
+ let found=q?allowed.filter(id=>match([locationOf(id),...chapters[id],minute[id],...(book[id]||[])].join(' '))):[]
  $('#results').innerHTML='<div class="grid">'+matches.slice(page*12,page*12+12).map(card).join('')+'</div>'+(!page?found.map(id=>entry(id)).join(''):'')+(!found.length&&!matches.length?'<p>Совпадений нет. <button class="under" id="clear">Сбросить поиск</button></p>':'')
  if($('#clear'))$('#clear').onclick=()=>{chapter.value=place.value=query.value=quick.value='';search()}
  let count=Math.ceil(matches.length/12)
@@ -55,6 +54,6 @@ quick.oninput=()=>{query.value=quick.value;search()}
 }
 new ResizeObserver(()=>{quick.placeholder=quick.clientWidth<148?'Поиск':'Поиск по имени'}).observe(quick)
 const old=location.hash.slice(1)
-if(['path','recap','heroes','met','threads','journal'].includes(old))location.replace(old+'.html')
+if(['path','recap','heroes','met','quests','journal'].includes(old))location.replace(old+'.html')
 else if(old.startsWith('read-')&&Object.hasOwn(book,old.slice(5)))location.replace('journal.html?chapter='+old.slice(5))
 else show()

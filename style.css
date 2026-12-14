@@ -88,7 +88,7 @@ h2 svg{width:1em;height:1em}
 #portraits img,article .portrait{width:min(15vw,184px);height:auto;margin:0 auto 15px;transition:transform .35s}
 #portraits a:hover img{transform:translateY(-6px)}
 h3{font-size:33px;margin-bottom:9px}
-#companions,.grid,#notes{display:grid;grid-template-columns:repeat(2,1fr);column-gap:4%}
+#companions,.grid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:4%}
 .grid{grid-template-columns:repeat(3,1fr)}
 .person{gap:16px;padding:20px 0;border-top:1px solid var(--line);line-height:1.3}
 .person strong{display:block;font:700 25px/1.05 C;margin-bottom:6px}
@@ -97,7 +97,6 @@ h3{font-size:33px;margin-bottom:9px}
 .filters{gap:26px;margin:30px 0}
 .filters label{flex:1}
 select{max-width:30%;border-bottom:1px solid var(--line)}
-#notes{margin-top:30px}
 details{border-top:1px solid var(--line);padding:17px 0;align-self:start}
 summary{cursor:pointer;list-style:none;font-size:22px}
 summary:after{content:"+";float:right}
@@ -148,7 +147,7 @@ h1{font-size:18vw;margin:17px 0 21px;line-height:.88}.meta{font-size:17px;gap:6p
 .sectionhead{display:block;margin-bottom:20px}h2{font-size:41px;gap:10px}.legend{margin-top:15px;justify-content:space-between;font-size:14px}
 #path{padding-top:22px}.tools{top:6px;left:6px}.wrap>section{padding:37px 0}
 #portraits{grid-template-columns:1fr 1fr;gap:24px 10px}#portraits img{width:110px}
-#portraits span{font-size:15px}#companions,.grid,#notes{display:block}.person{padding:14px 0}
+#portraits span{font-size:15px}#companions,.grid{display:block}.person{padding:14px 0}
 .entry{font-size:22px;gap:13px}.entry img{width:82px;height:62px}.entry small,small{font-size:12px}
 footer{font-size:15px}footer img{width:70px}article{padding:20px 6% 40px;font-size:19px}dialog{max-height:96dvh}article h2{font-size:36px}
 }

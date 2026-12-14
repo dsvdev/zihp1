@@ -14,7 +14,7 @@
 .quest-list [data-status=failed] span{color:#ee9486}
 .quest-list button[aria-pressed=true]{box-shadow:inset 3px 0 var(--gold);background:linear-gradient(90deg,#c5944938,transparent)}
 .quest-page{min-width:0;background:var(--paper);color:var(--ink);box-shadow:inset 6px 0 25px #633a194d}
-.quest-art{display:block;width:100%;height:clamp(140px,22vh,260px);object-fit:cover;object-position:50% 42%;border-bottom:3px double #815d3b}
+.quest-art{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border-bottom:3px double #815d3b}
 .quest-body{padding:clamp(22px,2vw,36px) 5%}
 .quest-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .quest-meta strong{color:var(--wax);font-size:17px;font-style:italic}
@@ -39,7 +39,6 @@
  .quest-list{padding:0 1px}
  .quest-list button{padding:10px 4%;font-size:17px;gap:9px}
  .quest-list span{font-size:18px}
- .quest-art{height:clamp(100px,32vw,185px)}
  .quest-body{padding:16px 5% 22px;font-size:17px}
  .quest-meta small{font-size:12px;letter-spacing:.06em}
  .quest-meta strong{font-size:15px}

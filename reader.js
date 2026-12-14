@@ -15,7 +15,6 @@ function entry(id,read=false){
  const [name,,,pic]=chapters[id]
  return '<a class="entry" href="#'+(read&&book[id]?'read-':'')+id+'"><img loading="lazy" src="img/'+pic+'.webp" alt=""><span><small>'+line(id)+'</small>'+(read&&book[id]?book[id][0].split('. ')[1]:name)+'</span></a>'
 }
-const note=([id,type,name,body])=>'<details><summary><small>'+type+' · '+label(id)+'</small>'+name+'</summary><p>'+body+'</p>'+link(id,chapters[id][0]+' →')+'</details>'
 const dialog=$('dialog'),article=$('article')
 const heading=t=>'<h2 id="heading">'+t+'</h2>'
 const subtitle=t=>'<small>'+t+'</small>'
@@ -31,7 +30,7 @@ function render(id){
  if(id==='minute')return subtitle('От Нижнего Брода до лесной стоянки')+heading('Вспомнить за минуту')+'<div class="story">'+ids.map(k=>'<p>'+minute[k]+' '+link(k,'→ '+label(k))+'</p>').join('')+'</div>'
  if(Object.hasOwn(chapters,id)){
   let [n,date,pl,pic,a,b]=chapters[id]
-  return subtitle(line(id)+' · 87 год Согласия')+heading(n)+'<img class="scene" src="img/'+pic+'.webp" alt="">'+subtitle(locationOf(id))+'<p>'+(id==='road'?'<b>Утро. </b>':'')+a+'</p><p>'+(id==='road'?'<b>После полудня. </b>':'')+b+'</p>'+(book[id]?'<a class="btn red" href="journal.html?chapter='+id+'">Читать летопись Вендта →</a>':'')+threads.filter(t=>t[0]===id).map(note).join('')+'<h3>В этой главе</h3>'+related(id).map(card).join('')
+  return subtitle(line(id)+' · 87 год Согласия')+heading(n)+'<img class="scene" src="img/'+pic+'.webp" alt="">'+subtitle(locationOf(id))+'<p>'+(id==='road'?'<b>Утро. </b>':'')+a+'</p><p>'+(id==='road'?'<b>После полудня. </b>':'')+b+'</p>'+(book[id]?'<a class="btn red" href="journal.html?chapter='+id+'">Читать летопись Вендта →</a>':'')+'<h3>В этой главе</h3>'+related(id).map(card).join('')
  }
  if(id.startsWith('read-')&&Object.hasOwn(book,id.slice(5))){
   let k=id.slice(5),[name,...ps]=book[k],next=ids[ids.indexOf(k)+1]
